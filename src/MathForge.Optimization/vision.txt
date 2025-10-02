@@ -1,0 +1,5 @@
+Module arrangements (in the end):
+https://chatgpt.com/s/t_68de9de2204c81918a04ab8d628e1e51
+
+Variables and their link to symbolic expressions
+https://chatgpt.com/s/t_68de9f1ccef88191bae34c7ab343a9af

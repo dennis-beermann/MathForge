@@ -10,7 +10,7 @@ public sealed class SimplifyOptions
     /// <summary>Remove double negatives (e.g., -(-x) becomes x).</summary>
     public bool DoubleNegatives { get; init; } = true;
     /// <summary>Remove neutral elements (e.g., x + 0 => x).</summary>
-    public bool NeutralElements { get; init; } = false;
+    public bool NeutralElements { get; init; } = true;
 
 
     /// <summary>Gets the default set of simplify options.</summary>

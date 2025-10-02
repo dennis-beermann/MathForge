@@ -16,6 +16,18 @@ internal sealed class WellDefinednessValidator : IExprValidator
     };
 
     /// <summary>
+    /// Validates the provided expression tree and throws a <see cref="WellDefinednessException"/>
+    /// if any well-definedness issues are detected.
+    /// </summary>
+    /// <param name="expr">The root expression to validate.</param>
+    public void ValidateOrThrow(Expr expr)
+    {
+        var issues = Validate(expr);
+        if (issues.Count > 0)
+            throw new WellDefinednessException(expr, issues);
+    }
+
+    /// <summary>
     /// Validates the provided expression tree and returns any issues where well-definedness is violated.
     /// </summary>
     /// <param name="expr">The root expression to validate.</param>
