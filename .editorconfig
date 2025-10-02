@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+dotnet_diagnostic.IDE0058.severity = warning   # discard return value
+dotnet_diagnostic.CA1062.severity = warning    # validate null args

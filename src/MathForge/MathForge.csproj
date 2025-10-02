@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageId>MathForge</PackageId>
+    <Authors>Dennis Beermann</Authors>
+    <Company></Company>
+    <RepositoryUrl></RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Algebraic formulations framework</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- <NoWarn>$(NoWarn);CS1591</NoWarn> -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MathForge.Tests" />
+  </ItemGroup>
+
+</Project>
