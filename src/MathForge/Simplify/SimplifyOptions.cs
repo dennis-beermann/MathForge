@@ -11,6 +11,8 @@ public sealed class SimplifyOptions
     public bool DoubleNegatives { get; init; } = true;
     /// <summary>Remove neutral elements (e.g., x + 0 => x).</summary>
     public bool NeutralElements { get; init; } = true;
+    /// <summary>Remove double logical negations (e.g., !!x => x).</summary>
+    public bool DoubleNots { get; init; } = true;
 
 
     /// <summary>Gets the default set of simplify options.</summary>

@@ -8,7 +8,7 @@ public sealed record class BinaryExpr : Expr
     /// <summary>
     /// Gets the binary operator applied to the left and right operands.
     /// </summary>
-    public BinaryOp Op { get; init; }
+    public BinaryExprOp Op { get; init; }
 
     /// <summary>
     /// Gets the left operand of the binary expression.
@@ -27,7 +27,7 @@ public sealed record class BinaryExpr : Expr
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand.</param>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="left"/> or <paramref name="right"/> is null.</exception>
-    public BinaryExpr(BinaryOp op, Expr left, Expr right)
+    public BinaryExpr(BinaryExprOp op, Expr left, Expr right)
     {
         Op = op;
         Left = left ?? throw new ArgumentNullException(nameof(left));

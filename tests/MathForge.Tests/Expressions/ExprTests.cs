@@ -62,7 +62,7 @@ namespace MathForge.Tests.Expressions;
         Expr e = +arg;
 
         Assert.IsType<UnaryExpr>(e);
-        Assert.True(e is UnaryExpr { Op: UnaryOp.Pos, Arg: var a } && ReferenceEquals(a, arg));
+        Assert.True(e is UnaryExpr { Op: UnaryExprOp.Pos, Arg: var a } && ReferenceEquals(a, arg));
     }
 
     [Fact]
@@ -72,7 +72,7 @@ namespace MathForge.Tests.Expressions;
         Expr e = -arg;
 
         Assert.IsType<UnaryExpr>(e);
-        Assert.True(e is UnaryExpr { Op: UnaryOp.Neg, Arg: var a } && ReferenceEquals(a, arg));
+        Assert.True(e is UnaryExpr { Op: UnaryExprOp.Neg, Arg: var a } && ReferenceEquals(a, arg));
     }
 
     // ---------- Binary operators ----------
@@ -84,7 +84,7 @@ namespace MathForge.Tests.Expressions;
         Expr sum = left + right;
 
         var be = Assert.IsType<BinaryExpr>(sum);
-        Assert.Equal(BinaryOp.Add, be.Op);
+        Assert.Equal(BinaryExprOp.Add, be.Op);
 
         var sumLeft = Assert.IsType<ConstExpr>(be.Left);
         var sumRight = Assert.IsType<ConstExpr>(be.Right);
@@ -100,7 +100,7 @@ namespace MathForge.Tests.Expressions;
         Expr diff = a - b;
 
         var be = Assert.IsType<BinaryExpr>(diff);
-        Assert.Equal(BinaryOp.Sub, be.Op);
+        Assert.Equal(BinaryExprOp.Sub, be.Op);
 
         var diffLeft = Assert.IsType<ConstExpr>(be.Left);
         var diffRight = Assert.IsType<ConstExpr>(be.Right);
@@ -116,7 +116,7 @@ namespace MathForge.Tests.Expressions;
         Expr prod = a * b;
 
         var be = Assert.IsType<BinaryExpr>(prod);
-        Assert.Equal(BinaryOp.Mul, be.Op);
+        Assert.Equal(BinaryExprOp.Mul, be.Op);
 
         var prodLeft = Assert.IsType<ConstExpr>(be.Left);
         var prodRight = Assert.IsType<ConstExpr>(be.Right);
@@ -132,7 +132,7 @@ namespace MathForge.Tests.Expressions;
         Expr quot = a / b;
 
         var be = Assert.IsType<BinaryExpr>(quot);
-        Assert.Equal(BinaryOp.Div, be.Op);
+        Assert.Equal(BinaryExprOp.Div, be.Op);
 
         var quotLeft = Assert.IsType<ConstExpr>(be.Left);
         var quotRight = Assert.IsType<ConstExpr>(be.Right);
@@ -147,7 +147,7 @@ namespace MathForge.Tests.Expressions;
         Expr pow = x ^ 3; 
 
         var be = Assert.IsType<BinaryExpr>(pow);
-        Assert.Equal(BinaryOp.Pow, be.Op);
+        Assert.Equal(BinaryExprOp.Pow, be.Op);
 
         var powLeft = Assert.IsType<ConstExpr>(be.Left);
         var powRight = Assert.IsType<ConstExpr>(be.Right);

@@ -31,14 +31,14 @@ public abstract record class Expr
     /// </summary>
     /// <param name="arg">The operand.</param>
     /// <returns>A <see cref="UnaryExpr"/> representing +arg.</returns>
-    public static Expr operator +(Expr arg) => new UnaryExpr(UnaryOp.Pos, arg);
+    public static Expr operator +(Expr arg) => new UnaryExpr(UnaryExprOp.Pos, arg);
     
     /// <summary>
     /// Creates a unary negation expression for the specified operand.
     /// </summary>
     /// <param name="arg">The operand.</param>
     /// <returns>A <see cref="UnaryExpr"/> representing -arg.</returns>
-    public static Expr operator -(Expr arg) => new UnaryExpr(UnaryOp.Neg, arg);
+    public static Expr operator -(Expr arg) => new UnaryExpr(UnaryExprOp.Neg, arg);
 
     /// <summary>
     /// Creates an addition expression representing <paramref name="left"/> + <paramref name="right"/>.
@@ -46,7 +46,7 @@ public abstract record class Expr
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand.</param>
     /// <returns>A <see cref="BinaryExpr"/> representing the sum of the two operands.</returns>
-    public static Expr operator +(Expr left, Expr right) => new BinaryExpr(BinaryOp.Add, left, right);
+    public static Expr operator +(Expr left, Expr right) => new BinaryExpr(BinaryExprOp.Add, left, right);
 
     /// <summary>
     /// Creates a subtraction expression representing <paramref name="left"/> - <paramref name="right"/>.
@@ -54,7 +54,7 @@ public abstract record class Expr
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand.</param>
     /// <returns>A <see cref="BinaryExpr"/> representing the difference of the two operands.</returns>
-    public static Expr operator -(Expr left, Expr right) => new BinaryExpr(BinaryOp.Sub, left, right);
+    public static Expr operator -(Expr left, Expr right) => new BinaryExpr(BinaryExprOp.Sub, left, right);
 
     /// <summary>
     /// Creates a multiplication expression representing <paramref name="left"/> * <paramref name="right"/>.
@@ -62,7 +62,7 @@ public abstract record class Expr
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand.</param>
     /// <returns>A <see cref="BinaryExpr"/> representing the product of the two operands.</returns>
-    public static Expr operator *(Expr left, Expr right) => new BinaryExpr(BinaryOp.Mul, left, right);
+    public static Expr operator *(Expr left, Expr right) => new BinaryExpr(BinaryExprOp.Mul, left, right);
 
     /// <summary>
     /// Creates a division expression representing <paramref name="left"/> / <paramref name="right"/>.
@@ -70,7 +70,7 @@ public abstract record class Expr
     /// <param name="left">The left operand (dividend).</param>
     /// <param name="right">The right operand (divisor).</param>
     /// <returns>A <see cref="BinaryExpr"/> representing the quotient of the two operands.</returns>
-    public static Expr operator /(Expr left, Expr right) => new BinaryExpr(BinaryOp.Div, left, right);
+    public static Expr operator /(Expr left, Expr right) => new BinaryExpr(BinaryExprOp.Div, left, right);
 
     /// <summary>
     /// Creates an exponentiation expression representing <paramref name="left"/> raised to <paramref name="right"/>.
@@ -78,6 +78,6 @@ public abstract record class Expr
     /// <param name="left">The base expression.</param>
     /// <param name="right">The exponent expression.</param>
     /// <returns>A <see cref="BinaryExpr"/> representing the power operation.</returns>
-    public static Expr operator ^(Expr left, Expr right) => new BinaryExpr(BinaryOp.Pow, left, right);
+    public static Expr operator ^(Expr left, Expr right) => new BinaryExpr(BinaryExprOp.Pow, left, right);
     
 }
